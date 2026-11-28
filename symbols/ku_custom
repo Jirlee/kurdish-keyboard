@@ -11,20 +11,56 @@ default partial alphanumeric_keys
 xkb_symbols "basic" {
     include "us(basic)"
     include "ku_custom(letters)"
+    include "ku_custom(digits)"
     name[Group1] = "KU (United Keyboard: zza, kmr, ckb, hac, sdh, luri, lak)";
 
     key <AD06> { [ U06CC, U06CE ] }; // y: ی / ێ
     key <AB01> { [ U0632, U0698 ] }; // z: ز / ژ
+
+    // Paired symbols are swapped so they look like the key label in right-to-left text.
+    key <AE09> { [ U0669, parenright ] };        // 9: ٩ / right parenthesis
+    key <AE10> { [ U0660, parenleft ] };         // 0: ٠ / left parenthesis
+    key <AD11> { [ bracketright, braceright ] }; // right bracket / right brace
+    key <AD12> { [ bracketleft, braceleft ] };   // left bracket / left brace
+
+    // Kurdish punctuation
+    key <AC10> { [ U061B, colon ] };             // ;: ؛ / :
+    key <AB10> { [ slash, U061F ] };             // /: / / ؟
 };
 
 partial alphanumeric_keys
 xkb_symbols "qwertz" {
     include "de(basic)"
     include "ku_custom(letters)"
+    include "ku_custom(digits)"
     name[Group1] = "KU (United Keyboard, QWERTZ)";
 
     key <AD06> { [ U0632, U0698 ] }; // z: ز / ژ
     key <AB01> { [ U06CC, U06CE ] }; // y: ی / ێ
+
+    // Paired symbols are swapped so they look like the key label in right-to-left text.
+    key <AE07> { [ U0667, slash, braceright, seveneighths ] };     // 7: ٧, AltGr: right brace
+    key <AE08> { [ U0668, parenright, bracketright, trademark ] }; // 8: ٨, Shift: right parenthesis, AltGr: right bracket
+    key <AE09> { [ U0669, parenleft, bracketleft, plusminus ] };   // 9: ٩, Shift: left parenthesis, AltGr: left bracket
+    key <AE10> { [ U0660, equal, braceleft, degree ] };            // 0: ٠, AltGr: left brace
+
+    // Kurdish question mark
+    key <AE11> { [ ssharp, U061F ] }; // ß: ß / ؟
+};
+
+// Kurdish digits ٠-٩ on the number row. Shift keeps the symbols of the base layout.
+hidden partial alphanumeric_keys
+xkb_symbols "digits" {
+    key <AE01> { [ U0661 ] }; // 1: ١
+    key <AE02> { [ U0662 ] }; // 2: ٢
+    key <AE03> { [ U0663 ] }; // 3: ٣
+    key <AE04> { [ U0664 ] }; // 4: ٤
+    key <AE05> { [ U0665 ] }; // 5: ٥
+    key <AE06> { [ U0666 ] }; // 6: ٦
+    key <AE07> { [ U0667 ] }; // 7: ٧
+    key <AE08> { [ U0668 ] }; // 8: ٨
+    key <AE09> { [ U0669 ] }; // 9: ٩
+    key <AE10> { [ U0660 ] }; // 0: ٠
 };
 
 hidden partial alphanumeric_keys
