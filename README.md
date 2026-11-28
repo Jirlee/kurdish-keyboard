@@ -35,12 +35,29 @@ Tested on **Debian 13 (trixie)** with **XFCE on X11**.
 | `d` | د | ڎ |   | `,` | ، | , |
 | `f` | ف | إ |   | `Space` | space | ZWNJ |
 
-Digits and other punctuation are inherited from the base layout (`us` or `de`).
+### Digits and Symbols
+
+The number row types Kurdish digits. `Shift` keeps the symbols of your base layout (`us` or `de`).
+
+| Key | `1` | `2` | `3` | `4` | `5` | `6` | `7` | `8` | `9` | `0` |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Normal | ١ | ٢ | ٣ | ٤ | ٥ | ٦ | ٧ | ٨ | ٩ | ٠ |
+
+Kurdish punctuation:
+
+| Key | QWERTY (`basic`) | QWERTZ (`qwertz`) |
+|:---:|:----------------:|:-----------------:|
+| ؟ | `Shift` + `/` | `Shift` + `ß` |
+| ؛ | `;` | – |
+| ، | `,` | `,` |
+
+Brackets `( ) [ ] { }` are swapped, so in right-to-left text they look the same as the label on the key.
+All other punctuation is inherited from the base layout.
 
 ## Hawrami Alphabet (ئەلفابێتی هۆرامی)
 
-Arabic-script letters with their Latin equivalents. The Latin letters are for reference only;
-the keyboard types the Arabic-script letters.
+Kurdish letters with their Latin equivalents. The Latin letters are for reference only;
+the keyboard types the Kurdish letters.
 
 | Letter | Latin |   | Letter | Latin |
 |:------:|:-----:|---|:------:|:-----:|
