@@ -21,7 +21,7 @@ xkb_keymap {
     xkb_keycodes { include "evdev+aliases(qwerty)" };
     xkb_types    { include "complete" };
     xkb_compat   { include "complete" };
-    xkb_symbols  { include "pc+$base+ku_custom($variant):2+inet(evdev)" };
+    xkb_symbols  { include "pc+$base+ku_custom($variant):2" };
 };
 KEYMAP
 
