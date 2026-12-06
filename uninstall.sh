@@ -3,11 +3,15 @@
 set -euo pipefail
 
 CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}"
+DATA_DIR="${XDG_DATA_HOME:-$HOME/.local/share}"
 RULES_FILE="$CONFIG_DIR/xkb/rules/evdev.xml"
 
 rm -f "$CONFIG_DIR/xkb/symbols/ku_custom" \
       "$HOME/.local/bin/ku-keyboard" \
-      "$CONFIG_DIR/autostart/ku-keyboard.desktop"
+      "$CONFIG_DIR/autostart/ku-keyboard.desktop" \
+      "$DATA_DIR/icons/hicolor/scalable/apps/ku-keyboard.svg" \
+      "$DATA_DIR/xfce4/xkb/flags/ku.svg" \
+      "$DATA_DIR/xfce4/xkb/flags/ku_custom.svg"
 
 # Only remove the registry file if it is the one we installed.
 if [[ -f "$RULES_FILE" ]] && grep -q "ku_custom" "$RULES_FILE" \

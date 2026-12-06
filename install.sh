@@ -7,10 +7,16 @@ CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}"
 XKB_DIR="$CONFIG_DIR/xkb"
 BIN_DIR="$HOME/.local/bin"
 AUTOSTART_DIR="$CONFIG_DIR/autostart"
+DATA_DIR="${XDG_DATA_HOME:-$HOME/.local/share}"
 SESSION="${XDG_SESSION_TYPE:-x11}"
 
 # Layout file and registry entry (read by libxkbcommon on Wayland and by GNOME/KDE settings).
 install -Dm644 "$SRC_DIR/symbols/ku_custom" "$XKB_DIR/symbols/ku_custom"
+
+# Sun icon: application icon, and the flag shown by the XFCE keyboard layout plugin.
+install -Dm644 "$SRC_DIR/icons/ku-keyboard.svg" "$DATA_DIR/icons/hicolor/scalable/apps/ku-keyboard.svg"
+install -Dm644 "$SRC_DIR/icons/ku-flag.svg" "$DATA_DIR/xfce4/xkb/flags/ku.svg"
+install -Dm644 "$SRC_DIR/icons/ku-flag.svg" "$DATA_DIR/xfce4/xkb/flags/ku_custom.svg"
 
 # Remove files left by older versions that used the name "ckb_custom".
 rm -f "$XKB_DIR/symbols/ckb_custom" "$BIN_DIR/ckb-keyboard" "$AUTOSTART_DIR/ckb-keyboard.desktop"
@@ -57,6 +63,7 @@ cat > "$AUTOSTART_DIR/ku-keyboard.desktop" <<EOF
 Type=Application
 Name=Kurdish United Keyboard
 Comment=Load the Kurdish United Keyboard layout
+Icon=ku-keyboard
 Exec=sh -c "sleep 3 && $BIN_DIR/ku-keyboard"
 X-GNOME-Autostart-enabled=true
 EOF

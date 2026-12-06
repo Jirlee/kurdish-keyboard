@@ -1,3 +1,5 @@
+<p align="center"><img src="icons/ku-keyboard.svg" width="96" alt="Kurdish sun"></p>
+
 # KU – Kurdish United Keyboard for Linux
 
 A phonetic **Kurdish United Keyboard** layout for Linux (XKB) for **zza, kmr, ckb, hac, sdh, luri, lak**,
@@ -13,6 +15,7 @@ Tested on **Debian 13 (trixie)** with **XFCE on X11**.
 - Per-user install in `~/.config/xkb`, so no `sudo` and no changes to system files
 - Shows up as **KU (United Keyboard)** in GNOME and KDE keyboard settings
 - On X11: loaded automatically at login, switch layouts with **Alt + Shift**
+- Sun icon in the XFCE keyboard layout indicator
 
 ## Layout
 
@@ -48,11 +51,24 @@ Kurdish punctuation:
 | Key | QWERTY (`basic`) | QWERTZ (`qwertz`) |
 |:---:|:----------------:|:-----------------:|
 | ؟ | `Shift` + `/` | `Shift` + `ß` |
-| ؛ | `;` | – |
+| ؛ | `;` | `ö` |
 | ، | `,` | `,` |
 
 Brackets `( ) [ ] { }` are swapped, so in right-to-left text they look the same as the label on the key.
-All other punctuation is inherited from the base layout.
+
+On the QWERTZ variant the German letters `ü ö ä ß` and the dead keys `^ ´` are replaced, so it types
+no German characters:
+
+| Key | Normal | Shift |   | Key | Normal | Shift |
+|:---:|:------:|:-----:|---|:---:|:------:|:-----:|
+| `^` | ^ | ° |   | `ä` | ' | " |
+| `ß` | # | ؟ |   | `#` | \\ | \| |
+| `´` | + | * |   | `<` | > | < |
+| `ü` | ] | } |   | `,` | ، | > |
+| `+` | [ | { |   | `.` | . | < |
+| `ö` | ؛ | : |   | `-` | - | _ |
+
+The Latin comma is on `AltGr` + `,`. All other punctuation is inherited from the base layout.
 
 ## Hawrami Alphabet (ئەلفابێتی هۆرامی)
 
@@ -107,6 +123,7 @@ On every session, the installer:
 
 1. Copies `symbols/ku_custom` to `~/.config/xkb/symbols/`
 2. Copies `rules/evdev.xml` to `~/.config/xkb/rules/` so desktop settings can list the layout
+3. Copies the sun icon to `~/.local/share/icons/` and `~/.local/share/xfce4/xkb/flags/`
 
 ### Wayland (GNOME, KDE Plasma, …)
 
@@ -189,6 +206,9 @@ Characters are written as Unicode code points (`U0627` = `ا`).
 │   └── ku_custom   # XKB layout definition
 ├── rules/
 │   └── evdev.xml    # Registers the layout for desktop settings
+├── icons/
+│   ├── ku-keyboard.svg  # Sun icon
+│   └── ku-flag.svg      # Sun flag for the XFCE layout indicator
 ├── install.sh       # Per-user installer
 ├── uninstall.sh     # Removes everything installed
 └── README.md
