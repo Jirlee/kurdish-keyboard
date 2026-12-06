@@ -183,6 +183,17 @@ setxkbmap -layout de,ku_custom -variant ,qwertz -option grp:alt_shift_toggle -pr
 ./uninstall.sh
 ```
 
+## Development
+
+Check that every variant compiles before opening a pull request:
+
+```bash
+tests/validate.sh
+```
+
+It compiles the layout with `xkbcomp` (X11) and, if installed, `xkbcli` from `libxkbcommon` (Wayland).
+The same check, plus ShellCheck and an XML check, runs on every pull request.
+
 ## How It Works
 
 Linux handles keyboard layouts with **XKB**. A layout is a *symbols* file that maps physical key codes
