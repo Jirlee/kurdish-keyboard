@@ -44,8 +44,18 @@ xkb_symbols "qwertz" {
     key <AE09> { [ U0669, parenleft, bracketleft, plusminus ] };   // 9: ٩, Shift: left parenthesis, AltGr: left bracket
     key <AE10> { [ U0660, equal, braceleft, degree ] };            // 0: ٠, AltGr: left brace
 
-    // Kurdish question mark
-    key <AE11> { [ ssharp, U061F ] }; // ß: ß / ؟
+    // German letters and dead keys are replaced, so the layout types no German characters.
+    replace key <TLDE> { [ asciicircum, degree ] };        // ^: ^ / °
+    replace key <AE11> { [ numbersign, U061F ] };          // ß: # / ؟
+    replace key <AE12> { [ plus, asterisk ] };             // ´: + / *
+    replace key <AD11> { [ bracketright, braceright ] };   // ü: right bracket / right brace
+    replace key <AD12> { [ bracketleft, braceleft ] };     // +: left bracket / left brace
+    replace key <AC10> { [ U061B, colon ] };               // ö: ؛ / :
+    replace key <AC11> { [ apostrophe, quotedbl ] };       // ä: ' / "
+    replace key <BKSL> { [ backslash, bar ] };             // #: \ / |
+    replace key <LSGT> { [ greater, less, bar ] };         // <: greater / less, AltGr: |
+    replace key <AB08> { [ U060C, greater, comma ] };      // ,: ، / greater, AltGr: ,
+    replace key <AB09> { [ period, less ] };               // .: . / less
 };
 
 // Kurdish digits ٠-٩ on the number row. Shift keeps the symbols of the base layout.
