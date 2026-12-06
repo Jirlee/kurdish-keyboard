@@ -100,7 +100,7 @@ the keyboard types the Kurdish letters.
 ## Requirements
 
 - Any Linux distribution with an X11 or Wayland session
-- On **X11** only, `setxkbmap` and `xkbcomp`:
+- On **X11** only, `setxkbmap` and `xkbcomp`, and `python3` so panel indicators can show the Ku icon:
 
 | Distribution           | Command                                        |
 |------------------------|------------------------------------------------|
@@ -146,6 +146,8 @@ The installer also:
 2. Creates the loader script `~/.local/bin/ku-keyboard`
 3. Adds `~/.config/autostart/ku-keyboard.desktop` so the layout is loaded at every login
 4. Loads the layout right away
+5. On XFCE, adds the keyboard layout indicator to the panel (if `xfce4-xkb-plugin` is installed),
+   so the **Ku** icon shows while the Kurdish layout is active
 
 GNOME and KDE on X11 may reset the layout at login. There, add **KU (United Keyboard)** in the keyboard settings instead.
 
@@ -209,6 +211,8 @@ Characters are written as Unicode code points (`U0627` = `ا`).
 ├── icons/
 │   ├── ku-keyboard.svg  # "Ku" icon
 │   └── ku-flag.svg      # Same icon, shaped for the XFCE layout indicator
+├── x11/
+│   └── set-layout-names.py  # Tells panel indicators which layouts are loaded (X11)
 ├── install.sh       # Per-user installer
 ├── uninstall.sh     # Removes everything installed
 └── README.md

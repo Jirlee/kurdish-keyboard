@@ -12,6 +12,7 @@ rm -f "$CONFIG_DIR/xkb/symbols/ku_custom" \
       "$DATA_DIR/icons/hicolor/scalable/apps/ku-keyboard.svg" \
       "$DATA_DIR/xfce4/xkb/flags/ku.svg" \
       "$DATA_DIR/xfce4/xkb/flags/ku_custom.svg"
+rm -rf "$DATA_DIR/ku-keyboard"
 
 # Only remove the registry file if it is the one we installed.
 if [[ -f "$RULES_FILE" ]] && grep -q "ku_custom" "$RULES_FILE" \
