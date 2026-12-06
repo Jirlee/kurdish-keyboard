@@ -1,4 +1,4 @@
-<p align="center"><img src="icons/ku-keyboard.svg" width="96" alt="Kurdish sun"></p>
+<p align="center"><img src="icons/ku-keyboard.svg" width="96" alt="Ku"></p>
 
 # KU – Kurdish United Keyboard for Linux
 
@@ -15,7 +15,7 @@ Tested on **Debian 13 (trixie)** with **XFCE on X11**.
 - Per-user install in `~/.config/xkb`, so no `sudo` and no changes to system files
 - Shows up as **KU (United Keyboard)** in GNOME and KDE keyboard settings
 - On X11: loaded automatically at login, switch layouts with **Alt + Shift**
-- Sun icon in the XFCE keyboard layout indicator
+- "Ku" icon with a yellow shadow, shown in the XFCE keyboard layout indicator
 
 ## Layout
 
@@ -123,7 +123,7 @@ On every session, the installer:
 
 1. Copies `symbols/ku_custom` to `~/.config/xkb/symbols/`
 2. Copies `rules/evdev.xml` to `~/.config/xkb/rules/` so desktop settings can list the layout
-3. Copies the sun icon to `~/.local/share/icons/` and `~/.local/share/xfce4/xkb/flags/`
+3. Copies the "Ku" icon to `~/.local/share/icons/` and `~/.local/share/xfce4/xkb/flags/`
 
 ### Wayland (GNOME, KDE Plasma, …)
 
@@ -207,8 +207,8 @@ Characters are written as Unicode code points (`U0627` = `ا`).
 ├── rules/
 │   └── evdev.xml    # Registers the layout for desktop settings
 ├── icons/
-│   ├── ku-keyboard.svg  # Sun icon
-│   └── ku-flag.svg      # Sun flag for the XFCE layout indicator
+│   ├── ku-keyboard.svg  # "Ku" icon
+│   └── ku-flag.svg      # Same icon, shaped for the XFCE layout indicator
 ├── install.sh       # Per-user installer
 ├── uninstall.sh     # Removes everything installed
 └── README.md

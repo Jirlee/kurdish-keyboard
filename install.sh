@@ -13,7 +13,7 @@ SESSION="${XDG_SESSION_TYPE:-x11}"
 # Layout file and registry entry (read by libxkbcommon on Wayland and by GNOME/KDE settings).
 install -Dm644 "$SRC_DIR/symbols/ku_custom" "$XKB_DIR/symbols/ku_custom"
 
-# Sun icon: application icon, and the flag shown by the XFCE keyboard layout plugin.
+# "Ku" icon: application icon, and the flag shown by the XFCE keyboard layout plugin.
 install -Dm644 "$SRC_DIR/icons/ku-keyboard.svg" "$DATA_DIR/icons/hicolor/scalable/apps/ku-keyboard.svg"
 install -Dm644 "$SRC_DIR/icons/ku-flag.svg" "$DATA_DIR/xfce4/xkb/flags/ku.svg"
 install -Dm644 "$SRC_DIR/icons/ku-flag.svg" "$DATA_DIR/xfce4/xkb/flags/ku_custom.svg"
