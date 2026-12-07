@@ -203,7 +203,7 @@ options and `evdev.xml` entries survive. Its X11 part changes the active layout,
 `KU_TEST_X11=1`, on a virtual display:
 
 ```bash
-KU_TEST_X11=1 xvfb-run -a tests/install-test.sh
+KU_TEST_X11=1 xvfb-run -a -s "-noreset" tests/install-test.sh
 ```
 
 Both tests, ShellCheck and an XML check run on every pull request.

@@ -25,7 +25,7 @@ jobs:
         run: tests/validate.sh
 
       - name: Test install and uninstall
-        run: KU_TEST_X11=1 xvfb-run -a tests/install-test.sh
+        run: KU_TEST_X11=1 xvfb-run -a -s "-noreset" tests/install-test.sh
 
       - name: Lint scripts
         run: |
