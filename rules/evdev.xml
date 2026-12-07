@@ -10,7 +10,13 @@
         <shortDescription>ku</shortDescription>
         <description>KU (United Keyboard: zza, kmr, ckb, hac, sdh, luri, lak)</description>
         <languageList>
-          <iso639Id>kur</iso639Id>
+          <iso639Id>kur</iso639Id> <!-- Kurdish -->
+          <iso639Id>ckb</iso639Id> <!-- Central Kurdish (Sorani) -->
+          <iso639Id>kmr</iso639Id> <!-- Northern Kurdish (Kurmanji) -->
+          <iso639Id>sdh</iso639Id> <!-- Southern Kurdish -->
+          <iso639Id>lki</iso639Id> <!-- Laki -->
+          <iso639Id>hac</iso639Id> <!-- Gurani (Hawrami) -->
+          <iso639Id>zza</iso639Id> <!-- Zazaki -->
         </languageList>
       </configItem>
       <variantList>

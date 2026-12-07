@@ -19,13 +19,18 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            x11-xkb-utils xkb-data libxkbcommon-tools libxml2-utils shellcheck
+            x11-xkb-utils xkb-data libxkbcommon-tools libxml2-utils shellcheck xvfb xauth
 
       - name: Compile layout
         run: tests/validate.sh
 
-      - name: Lint shell scripts
-        run: shellcheck install.sh uninstall.sh tests/validate.sh
+      - name: Test install and uninstall
+        run: KU_TEST_X11=1 xvfb-run -a tests/install-test.sh
+
+      - name: Lint scripts
+        run: |
+          shellcheck install.sh uninstall.sh tests/*.sh
+          python3 -m py_compile tools/*.py
 
       - name: Validate XML
         run: xmllint --noout rules/evdev.xml

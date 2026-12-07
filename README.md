@@ -100,7 +100,8 @@ the keyboard types the Kurdish letters.
 ## Requirements
 
 - Any Linux distribution with an X11 or Wayland session
-- On **X11** only, `setxkbmap` and `xkbcomp`, and `python3` so panel indicators can show the Ku icon:
+- `python3` (preinstalled on almost every desktop distribution)
+- On **X11** only, `setxkbmap` and `xkbcomp`:
 
 | Distribution           | Command                                        |
 |------------------------|------------------------------------------------|
@@ -119,34 +120,35 @@ cd kurdish-keyboard
 ./install.sh
 ```
 
-On every session, the installer:
+The installer keeps your other keyboard layouts and options, and you can run it again at any time
+(for example after `git pull`) to update. On every session it:
 
 1. Copies `symbols/ku_custom` to `~/.config/xkb/symbols/`
-2. Copies `rules/evdev.xml` to `~/.config/xkb/rules/` so desktop settings can list the layout
+2. Adds the layout to `~/.config/xkb/rules/evdev.xml`, so desktop settings list it under Kurdish,
+   Central Kurdish, Northern Kurdish, Southern Kurdish, Laki, Gurani and Zazaki.
+   An existing file is merged, not replaced.
 3. Copies the "Ku" icon to `~/.local/share/icons/` and `~/.local/share/xfce4/xkb/flags/`
 
 ### Wayland (GNOME, KDE Plasma, …)
 
-Log out and back in, then add the layout like any other language:
+- **GNOME:** the installer adds **KU (United Keyboard)** to your input sources next to your current
+  layouts. Switch with **Super + Space**. If it does not type Kurdish right away, log out and back in once.
+- **KDE Plasma:** log out and back in, then System Settings → Keyboard → Layouts → Add → **KU (United Keyboard)**
 
-- **GNOME:** Settings → Keyboard → Input Sources → **+** → Kurdish → **KU (United Keyboard)**
-- **KDE Plasma:** System Settings → Keyboard → Layouts → Add → **KU (United Keyboard)**
-
-Pick **KU (United Keyboard, QWERTZ)** if your keyboard is German. Switch layouts with the desktop's own shortcut
-(GNOME: **Super + Space**).
-
-> If `~/.config/xkb/rules/evdev.xml` already exists, the installer leaves it untouched.
-> Copy the `<layout>` block from [`rules/evdev.xml`](rules/evdev.xml) into it by hand.
+The QWERTZ variant is picked automatically when your first layout is German, Austrian, Swiss, Czech,
+Slovak, Hungarian, Slovenian or Croatian.
 
 ### X11 (XFCE, MATE, Cinnamon, LXQt, …)
 
 The installer also:
 
-1. Detects your current layout (e.g. `de`) and picks the matching variant (`qwertz` or `basic`)
-2. Creates the loader script `~/.local/bin/ku-keyboard`
-3. Adds `~/.config/autostart/ku-keyboard.desktop` so the layout is loaded at every login
-4. Loads the layout right away
-5. On XFCE, adds the keyboard layout indicator to the panel (if `xfce4-xkb-plugin` is installed),
+1. Adds Kurdish after your current layouts (e.g. `de,fa` becomes `de,fa,ku_custom`) and keeps your
+   XKB options such as `caps:escape`. It picks the variant (`qwertz` or `basic`) that matches your first layout
+2. Saves your previous settings, so `uninstall.sh` can restore them exactly
+3. Creates the loader script `~/.local/bin/ku-keyboard`
+4. Adds `~/.config/autostart/ku-keyboard.desktop` so the layout is loaded at every login
+5. Loads the layout right away
+6. On XFCE, adds the keyboard layout indicator to the panel (if `xfce4-xkb-plugin` is installed),
    so the **Ku** icon shows while the Kurdish layout is active
 
 GNOME and KDE on X11 may reset the layout at login. There, add **KU (United Keyboard)** in the keyboard settings instead.
@@ -161,8 +163,8 @@ BASE_LAYOUT=us TOGGLE=grp:win_space_toggle ./install.sh
 
 | Variable      | Default                 | Description                         |
 |---------------|-------------------------|-------------------------------------|
-| `BASE_LAYOUT` | your current layout     | Layout to switch back and forth with |
-| `TOGGLE`      | `grp:alt_shift_toggle`  | XKB option for switching layouts    |
+| `BASE_LAYOUT` | your current layouts    | Layouts to keep next to Kurdish, e.g. `us` or `de,us` |
+| `TOGGLE`      | your current shortcut, or `grp:alt_shift_toggle` | XKB option for switching layouts |
 
 ## Usage
 
@@ -183,6 +185,9 @@ setxkbmap -layout de,ku_custom -variant ,qwertz -option grp:alt_shift_toggle -pr
 ./uninstall.sh
 ```
 
+Removes every installed file and the Kurdish entry from `evdev.xml` and from GNOME's input sources.
+On X11 it restores the layouts and options you had before the first install.
+
 ## Development
 
 Check that every variant compiles before opening a pull request:
@@ -192,7 +197,16 @@ tests/validate.sh
 ```
 
 It compiles the layout with `xkbcomp` (X11) and, if installed, `xkbcli` from `libxkbcommon` (Wayland).
-The same check, plus ShellCheck and an XML check, runs on every pull request.
+
+`tests/install-test.sh` installs and uninstalls in a temporary home folder and checks that other layouts,
+options and `evdev.xml` entries survive. Its X11 part changes the active layout, so it only runs with
+`KU_TEST_X11=1`, on a virtual display:
+
+```bash
+KU_TEST_X11=1 xvfb-run -a tests/install-test.sh
+```
+
+Both tests, ShellCheck and an XML check run on every pull request.
 
 ## How It Works
 
@@ -222,8 +236,13 @@ Characters are written as Unicode code points (`U0627` = `ا`).
 ├── icons/
 │   ├── ku-keyboard.svg  # "Ku" icon
 │   └── ku-flag.svg      # Same icon, shaped for the XFCE layout indicator
-├── x11/
-│   └── set-layout-names.py  # Tells panel indicators which layouts are loaded (X11)
+├── tools/
+│   ├── rules-registry.py        # Adds/removes the layout in evdev.xml
+│   ├── gnome-input-sources.py   # Adds/removes the layout in GNOME input sources
+│   └── set-layout-names.py      # Tells panel indicators which layouts are loaded (X11)
+├── tests/
+│   ├── validate.sh      # Compiles every variant
+│   └── install-test.sh  # Install/uninstall round trip
 ├── install.sh       # Per-user installer
 ├── uninstall.sh     # Removes everything installed
 └── README.md
