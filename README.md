@@ -128,7 +128,7 @@ Or download the archive from the [latest release](https://github.com/Jirlee/kurd
 check it against `SHA256SUMS`, unpack it and run `./install.sh`.
 
 The installer keeps your other keyboard layouts and options, and you can run it again at any time
-(for example after `git pull`) to update. On every session it:
+(for example after updating to a new release). On every session it:
 
 1. Copies `symbols/ku_custom` to `~/.config/xkb/symbols/`
 2. Adds the layout to `~/.config/xkb/rules/evdev.xml`, so desktop settings list it under Kurdish,
