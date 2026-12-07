@@ -2,6 +2,10 @@
 
 # KU – Kurdish United Keyboard for Linux
 
+[![CI](https://github.com/Jirlee/kurdish-keyboard/actions/workflows/ci.yml/badge.svg)](https://github.com/Jirlee/kurdish-keyboard/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Jirlee/kurdish-keyboard)](https://github.com/Jirlee/kurdish-keyboard/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 A phonetic **Kurdish United Keyboard** layout for Linux (XKB) for **zza, kmr, ckb, hac, sdh, luri, lak**,
 including the extended letters `ڎ ڕ ڤ ڵ ڼ ۋ ۊ ۆ ۇ ە ێ ې` and `ع غ ح`.
 
@@ -115,10 +119,13 @@ Check your session type with `echo $XDG_SESSION_TYPE`.
 ## Installation
 
 ```bash
-git clone https://github.com/Jirlee/kurdish-keyboard.git
+git clone --branch v1.0.0 https://github.com/Jirlee/kurdish-keyboard.git
 cd kurdish-keyboard
 ./install.sh
 ```
+
+Or download the archive from the [latest release](https://github.com/Jirlee/kurdish-keyboard/releases/latest),
+check it against `SHA256SUMS`, unpack it and run `./install.sh`.
 
 The installer keeps your other keyboard layouts and options, and you can run it again at any time
 (for example after `git pull`) to update. On every session it:
@@ -247,6 +254,16 @@ Characters are written as Unicode code points (`U0627` = `ا`).
 ├── uninstall.sh     # Removes everything installed
 └── README.md
 ```
+
+## Contributing
+
+Bug reports and layout requests are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md).
+Security problems are reported privately, see [SECURITY.md](SECURITY.md).
+Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+
+## License
+
+[MIT](LICENSE) © 2026 Jirlee Team
 
 ## Author
 

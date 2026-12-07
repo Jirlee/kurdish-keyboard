@@ -1,0 +1,32 @@
+name: Layout change
+description: Request a new character or a change to a key
+labels: [layout]
+body:
+  - type: input
+    id: key
+    attributes:
+      label: Key
+      placeholder: "e.g. Shift + K"
+    validations:
+      required: true
+  - type: dropdown
+    id: variant
+    attributes:
+      label: Variant
+      options: [basic (QWERTY), qwertz (QWERTZ), both]
+    validations:
+      required: true
+  - type: input
+    id: character
+    attributes:
+      label: Character you want
+      placeholder: "e.g. ڵ (U+06B5)"
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Why?
+      description: Which dialect or words need it?
+    validations:
+      required: true
