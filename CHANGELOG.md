@@ -4,6 +4,27 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- `AltGr` and `Shift` + `AltGr` type the Latin letters of the Kurdish alphabets, such as `ə ẅ ŗ ħ ġ ŋ ê î û ç ş`.
+  In the `basic` variant the right Alt key is now `AltGr` while Kurdish is active
+- `;` on `AltGr` + `؛` in both variants
+
+### Changed
+
+- The keyboard is now called **Unified Kurdish Keyboard**. The internal name `ku_custom` stays the same,
+  so existing installs keep working
+- `basic`: `Shift` + `,` types `>` and `Shift` + `.` types `<`, as in the `qwertz` variant.
+  The Latin comma moved to `AltGr` + `,`
+
+### Fixed
+
+- `Shift` + `i` types `ؤ`. It typed `ی`, which is already on `y`
+- `Shift` + `b` types the Arabic yeh `ي` (U+064A) instead of alef maksura `ى` (U+0649)
+- `basic`: `<` could not be typed on keyboards without the extra key next to the left Shift
+
 ## [1.0.0] - 2026-12-07
 
 First public release.
@@ -32,4 +53,5 @@ First public release.
 - CI compiles every variant with `xkbcomp` and `libxkbcommon`, tests install and uninstall
   on a virtual X display, and runs ShellCheck and an XML check
 
+[Unreleased]: https://github.com/Jirlee/kurdish-keyboard/compare/v1.0.0...main
 [1.0.0]: https://github.com/Jirlee/kurdish-keyboard/releases/tag/v1.0.0
