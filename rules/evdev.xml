@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE xkbConfigRegistry SYSTEM "xkb.dtd">
-<!-- Registers the Kurdish United Keyboard layout so it appears in desktop keyboard settings (GNOME, KDE, ...). -->
+<!-- Registers the Unified Kurdish Keyboard layout so it appears in desktop keyboard settings (GNOME, KDE, ...). -->
 <xkbConfigRegistry version="1.1">
   <modelList/>
   <layoutList>
@@ -8,7 +8,7 @@
       <configItem>
         <name>ku_custom</name>
         <shortDescription>ku</shortDescription>
-        <description>KU (United Keyboard: zza, kmr, ckb, hac, sdh, luri, lak)</description>
+        <description>Unified Kurdish Keyboard (zza, kmr, ckb, hac, sdh, luri, lak)</description>
         <languageList>
           <iso639Id>kur</iso639Id> <!-- Kurdish -->
           <iso639Id>ckb</iso639Id> <!-- Central Kurdish (Sorani) -->
@@ -23,7 +23,7 @@
         <variant>
           <configItem>
             <name>qwertz</name>
-            <description>KU (United Keyboard, QWERTZ)</description>
+            <description>Unified Kurdish Keyboard (QWERTZ)</description>
           </configItem>
         </variant>
       </variantList>

@@ -1,7 +1,8 @@
-// Kurdish United Keyboard layout for XKB (zza, kmr, ckb, hac, sdh, luri, lak).
+// Unified Kurdish Keyboard layout for XKB (zza, kmr, ckb, hac, sdh, luri, lak).
 //
 // Phonetic mapping: each letter sits on the Latin key that sounds like it.
-// Level 1 = key, Level 2 = Shift + key.
+// Level 1 = key, Level 2 = Shift + key, Level 3 = AltGr + key, Level 4 = Shift + AltGr + key.
+// Levels 1-2 type Kurdish letters in Arabic script, levels 3-4 type Latin letters.
 //
 // Variants:
 //   basic   - for US QWERTY keyboards (default)
@@ -12,10 +13,11 @@ xkb_symbols "basic" {
     include "us(basic)"
     include "ku_custom(letters)"
     include "ku_custom(digits)"
-    name[Group1] = "KU (United Keyboard: zza, kmr, ckb, hac, sdh, luri, lak)";
+    include "level3(ralt_switch)" // de(basic) already has it
+    name[Group1] = "Unified Kurdish Keyboard (zza, kmr, ckb, hac, sdh, luri, lak)";
 
-    key <AD06> { [ U06CC, U06CE ] }; // y: ی / ێ
-    key <AB01> { [ U0632, U0698 ] }; // z: ز / ژ
+    key <AD06> { [ U06CC, U06CE, U00EE, U00EA ] }; // y: ی / ێ / î / ê
+    key <AB01> { [ U0632, U0698, U1E91, U1E90 ] }; // z: ز / ژ / ẑ / Ẑ
 
     // Paired symbols are swapped so they look like the key label in right-to-left text.
     key <AE09> { [ U0669, parenright ] };        // 9: ٩ / right parenthesis
@@ -24,7 +26,9 @@ xkb_symbols "basic" {
     key <AD12> { [ bracketleft, braceleft ] };   // left bracket / left brace
 
     // Kurdish punctuation
-    key <AC10> { [ U061B, colon ] };             // ;: ؛ / :
+    key <AC10> { [ U061B, colon, semicolon ] };  // ;: ؛ / :, AltGr: ;
+    key <AB08> { [ U060C, greater, comma ] };    // ,: ، / greater, AltGr: ,
+    key <AB09> { [ period, less ] };             // .: . / less
     key <AB10> { [ slash, U061F ] };             // /: / / ؟
 };
 
@@ -33,10 +37,10 @@ xkb_symbols "qwertz" {
     include "de(basic)"
     include "ku_custom(letters)"
     include "ku_custom(digits)"
-    name[Group1] = "KU (United Keyboard, QWERTZ)";
+    name[Group1] = "Unified Kurdish Keyboard (QWERTZ)";
 
-    key <AD06> { [ U0632, U0698 ] }; // z: ز / ژ
-    key <AB01> { [ U06CC, U06CE ] }; // y: ی / ێ
+    key <AD06> { [ U0632, U0698, U1E91, U1E90 ] }; // z: ز / ژ / ẑ / Ẑ
+    key <AB01> { [ U06CC, U06CE, U00EE, U00EA ] }; // y: ی / ێ / î / ê
 
     // Paired symbols are swapped so they look like the key label in right-to-left text.
     key <AE07> { [ U0667, slash, braceright, seveneighths ] };     // 7: ٧, AltGr: right brace
@@ -50,7 +54,7 @@ xkb_symbols "qwertz" {
     replace key <AE12> { [ plus, asterisk ] };             // ´: + / *
     replace key <AD11> { [ bracketright, braceright ] };   // ü: right bracket / right brace
     replace key <AD12> { [ bracketleft, braceleft ] };     // +: left bracket / left brace
-    replace key <AC10> { [ U061B, colon ] };               // ö: ؛ / :
+    replace key <AC10> { [ U061B, colon, semicolon ] };    // ö: ؛ / :, AltGr: ;
     replace key <AC11> { [ apostrophe, quotedbl ] };       // ä: ' / "
     replace key <BKSL> { [ backslash, bar ] };             // #: \ / |
     replace key <LSGT> { [ greater, less, bar ] };         // <: greater / less, AltGr: |
@@ -76,35 +80,34 @@ xkb_symbols "digits" {
 hidden partial alphanumeric_keys
 xkb_symbols "letters" {
     // Top letter row: QWERTY
-    key <AD01> { [ U0642, U0638 ] }; // q: ق / ظ
-    key <AD02> { [ U0648, U06C7 ] }; // w: و / ۇ
-    key <AD03> { [ U06D5, U0629 ] }; // e: ە / ة
-    key <AD04> { [ U0631, U0695 ] }; // r: ر / ڕ
-    key <AD05> { [ U062A, U0637 ] }; // t: ت / ط
-    key <AD07> { [ U0626, U0639 ] }; // u: ئ / ع
-    key <AD08> { [ U06D0, U06CC ] }; // i: ې / ی
-    key <AD09> { [ U06CA, U06C6 ] }; // o: ۊ / ۆ
-    key <AD10> { [ U067E, U062B ] }; // p: پ / ث
+    key <AD01> { [ U0642, U0638, NoSymbol, q ] };    // q: ق / ظ / – / q
+    key <AD02> { [ U0648, U06C7, U1E85, w ] };       // w: و / ۇ / ẅ / w
+    key <AD03> { [ U06D5, U0629, U0259, U018F ] };   // e: ە / ة / ə / Ə
+    key <AD04> { [ U0631, U0695, U0157, U0156 ] };   // r: ر / ڕ / ŗ / Ŗ
+    key <AD05> { [ U062A, U0637, t, T ] };           // t: ت / ط / t / T
+    key <AD07> { [ U0626, U0639, U01B9, U01B8 ] };   // u: ئ / ع / ƹ / Ƹ
+    key <AD08> { [ U06D0, U0624, U1D09, U011B ] };   // i: ې / ؤ / ᴉ / ě
+    key <AD09> { [ U06CA, U06C6, U00FC, U00FB ] };   // o: ۊ / ۆ / ü / û
+    key <AD10> { [ U067E, U062B, p, P ] };           // p: پ / ث / p / P
 
     // Home letter row: ASDF
-    key <AC01> { [ U0627, U0622 ] }; // a: ا / آ
-    key <AC02> { [ U0633, U0634 ] }; // s: س / ش
-    key <AC03> { [ U062F, U068E ] }; // d: د / ڎ
-    key <AC04> { [ U0641, U0625 ] }; // f: ف / إ
-    key <AC05> { [ U06AF, U063A ] }; // g: گ / غ
-    key <AC06> { [ U0647, U062D ] }; // h: ه / ح
-    key <AC07> { [ U062C, U0623 ] }; // j: ج / أ
-    key <AC08> { [ U06A9, U0643 ] }; // k: ک / ك
-    key <AC09> { [ U0644, U06B5 ] }; // l: ل / ڵ
+    key <AC01> { [ U0627, U0622, a, A ] };           // a: ا / آ / a / A
+    key <AC02> { [ U0633, U0634, U015D, U015C ] };   // s: س / ش / ŝ / Ŝ
+    key <AC03> { [ U062F, U068E, U0111, d ] };       // d: د / ڎ / đ / d
+    key <AC04> { [ U0641, U0625, f, F ] };           // f: ف / إ / f / F
+    key <AC05> { [ U06AF, U063A, U0121, U0120 ] };   // g: گ / غ / ġ / Ġ
+    key <AC06> { [ U0647, U062D, U0127, U0126 ] };   // h: ه / ح / ħ / Ħ
+    key <AC07> { [ U062C, U0623, j, J ] };           // j: ج / أ / j / J
+    key <AC08> { [ U06A9, U0643, k, K ] };           // k: ک / ك / k / K
+    key <AC09> { [ U0644, U06B5, U013E ] };          // l: ل / ڵ / ľ
 
     // Bottom letter row: ZXCV
-    key <AB02> { [ U062E, U0636 ] }; // x: خ / ض
-    key <AB03> { [ U0686, U0635 ] }; // c: چ / ص
-    key <AB04> { [ U06CB, U06A4 ] }; // v: ۋ / ڤ
-    key <AB05> { [ U0628, U0649 ] }; // b: ب / ى
-    key <AB06> { [ U0646, U06BC ] }; // n: ن / ڼ
-    key <AB07> { [ U0645, U0640 ] }; // m: م / ـ
-    key <AB08> { [ U060C, comma ] }; // ,: ، / ,
+    key <AB02> { [ U062E, U0636, x, X ] };           // x: خ / ض / x / X
+    key <AB03> { [ U0686, U0635, U00E7, U00C7 ] };   // c: چ / ص / ç / Ç
+    key <AB04> { [ U06CB, U06A4, U1E7F, U1E7E ] };   // v: ۋ / ڤ / ṿ / Ṿ
+    key <AB05> { [ U0628, U064A, b, B ] };           // b: ب / ي / b / B
+    key <AB06> { [ U0646, U06BC, U014B ] };          // n: ن / ڼ / ŋ
+    key <AB07> { [ U0645, U0640, U015F, U015E ] };   // m: م / ـ / ş / Ş
 
     // Shift + Space = Zero-Width Non-Joiner
     key <SPCE> { [ space, U200C ] };

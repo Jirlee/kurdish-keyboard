@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for helping to improve the Kurdish United Keyboard.
+Thank you for helping to improve the Unified Kurdish Keyboard.
 
 ## Reporting problems and ideas
 
@@ -11,8 +11,9 @@ Security problems are reported privately, see [SECURITY.md](SECURITY.md).
 
 ## Changing the code
 
-Pull requests can only be opened by collaborators of this repository. If you want to contribute
-a change, open an issue first and describe it.
+Anyone can open a pull request: fork the repository, make the change on a branch and open the
+pull request against `main`. For a larger change, open an issue first and describe it.
+Only [@Jirlee](https://github.com/Jirlee) merges into `main`.
 
 Before a change is merged:
 
@@ -22,7 +23,7 @@ KU_TEST_X11=1 xvfb-run -a -s "-noreset" tests/install-test.sh   # install/uninst
 shellcheck install.sh uninstall.sh tests/*.sh
 ```
 
-CI runs the same checks on every pull request. Pull requests are merged with **squash** or
+CI runs the same checks on every pull request; for outside contributors a maintainer starts it. Pull requests are merged with **squash** or
 **rebase**, so keep each pull request to one topic.
 
 Changes for users are listed in [CHANGELOG.md](CHANGELOG.md).

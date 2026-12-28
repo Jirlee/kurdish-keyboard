@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Remove the Kurdish United Keyboard layout and restore the keyboard settings from before the install.
+# Remove the Unified Kurdish Keyboard layout and restore the keyboard settings from before the install.
 set -euo pipefail
 
 CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}"
@@ -63,7 +63,7 @@ rm -rf "$TOOLS_DIR"
 if [[ -n "$restored" ]]; then
     echo "Removed. Keyboard layouts restored to: $restored"
 elif [[ "$SESSION" == "wayland" && "$DESKTOP" != *GNOME* ]]; then
-    echo "Removed. Also remove \"KU (United Keyboard)\" from your keyboard settings."
+    echo "Removed. Also remove \"Unified Kurdish Keyboard\" from your keyboard settings."
 else
     echo "Removed."
 fi

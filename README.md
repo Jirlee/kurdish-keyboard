@@ -1,13 +1,13 @@
 <p align="center"><img src="icons/ku-keyboard.svg" width="96" alt="Ku"></p>
 
-# KU – Kurdish United Keyboard for Linux
+# Unified Kurdish Keyboard for Linux
 
 [![CI](https://github.com/Jirlee/kurdish-keyboard/actions/workflows/ci.yml/badge.svg)](https://github.com/Jirlee/kurdish-keyboard/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/Jirlee/kurdish-keyboard)](https://github.com/Jirlee/kurdish-keyboard/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-A phonetic **Kurdish United Keyboard** layout for Linux (XKB) for **zza, kmr, ckb, hac, sdh, luri, lak**,
-including the extended letters `ڎ ڕ ڤ ڵ ڼ ۋ ۊ ۆ ۇ ە ێ ې` and `ع غ ح`.
+A phonetic **Unified Kurdish Keyboard** layout for Linux (XKB) for **zza, kmr, ckb, hac, sdh, luri, lak**,
+including the extended letters `ڎ ڕ ڤ ڵ ڼ ۋ ۊ ۆ ۇ ە ێ ې` and `ع غ ح`, with Latin letters on `AltGr`.
 
 Works on any Linux distribution, on both **X11** and **Wayland**. No root access required.
 Tested on **Debian 13 (trixie)** with **XFCE on X11**.
@@ -17,30 +17,34 @@ Tested on **Debian 13 (trixie)** with **XFCE on X11**.
 - Phonetic mapping: each letter sits on the Latin key that sounds like it (`b` → `ب`, `l` → `ل`, …)
 - Two variants: `basic` for US QWERTY, `qwertz` for German QWERTZ keyboards
 - Per-user install in `~/.config/xkb`, so no `sudo` and no changes to system files
-- Shows up as **KU (United Keyboard)** in GNOME and KDE keyboard settings
+- Shows up as **Unified Kurdish Keyboard** in GNOME and KDE keyboard settings
 - On X11: loaded automatically at login, switch layouts with **Alt + Shift**
 - "Ku" icon with a yellow shadow, shown in the XFCE keyboard layout indicator
 
 ## Layout
 
-`Shift` gives the second letter shown on a key.
+`Shift` gives the second Kurdish letter on a key. `AltGr` (the right Alt key) and `Shift` + `AltGr` give
+Latin letters used to write Kurdish.
 
-| Key | Normal | Shift |   | Key | Normal | Shift |
-|:---:|:------:|:-----:|---|:---:|:------:|:-----:|
-| `q` | ق | ظ |   | `g` | گ | غ |
-| `w` | و | ۇ |   | `h` | ه | ح |
-| `e` | ە | ة |   | `j` | ج | أ |
-| `r` | ر | ڕ |   | `k` | ک | ك |
-| `t` | ت | ط |   | `l` | ل | ڵ |
-| `y` | ی | ێ |   | `z` | ز | ژ |
-| `u` | ئ | ع |   | `x` | خ | ض |
-| `i` | ې | ی |   | `c` | چ | ص |
-| `o` | ۊ | ۆ |   | `v` | ۋ | ڤ |
-| `p` | پ | ث |   | `b` | ب | ى |
-| `a` | ا | آ |   | `n` | ن | ڼ |
-| `s` | س | ش |   | `m` | م | ـ |
-| `d` | د | ڎ |   | `,` | ، | , |
-| `f` | ف | إ |   | `Space` | space | ZWNJ |
+| Key | Normal | Shift | AltGr | Shift + AltGr |   | Key | Normal | Shift | AltGr | Shift + AltGr |
+|:---:|:---:|:---:|:---:|:---:|---|:---:|:---:|:---:|:---:|:---:|
+| `q` | ق | ظ | – | q |   | `g` | گ | غ | ġ | Ġ |
+| `w` | و | ۇ | ẅ | w |   | `h` | ه | ح | ħ | Ħ |
+| `e` | ە | ة | ə | Ə |   | `j` | ج | أ | j | J |
+| `r` | ر | ڕ | ŗ | Ŗ |   | `k` | ک | ك | k | K |
+| `t` | ت | ط | t | T |   | `l` | ل | ڵ | ľ | – |
+| `y` | ی | ێ | î | ê |   | `z` | ز | ژ | ẑ | Ẑ |
+| `u` | ئ | ع | ƹ | Ƹ |   | `x` | خ | ض | x | X |
+| `i` | ې | ؤ | ᴉ | ě |   | `c` | چ | ص | ç | Ç |
+| `o` | ۊ | ۆ | ü | û |   | `v` | ۋ | ڤ | ṿ | Ṿ |
+| `p` | پ | ث | p | P |   | `b` | ب | ي | b | B |
+| `a` | ا | آ | a | A |   | `n` | ن | ڼ | ŋ | – |
+| `s` | س | ش | ŝ | Ŝ |   | `m` | م | ـ | ş | Ş |
+| `d` | د | ڎ | đ | d |   | `,` | ، | > | , | – |
+| `f` | ف | إ | f | F |   | `Space` | space | ZWNJ | space | ZWNJ |
+
+– means that no letter is assigned. On QWERTZ, `q`, `l` and `n` keep the character of the German layout there
+(for example `AltGr` + `q` = `@`).
 
 ### Digits and Symbols
 
@@ -56,12 +60,14 @@ Kurdish punctuation:
 |:---:|:----------------:|:-----------------:|
 | ؟ | `Shift` + `/` | `Shift` + `ß` |
 | ؛ | `;` | `ö` |
+| ; | `AltGr` + `;` | `AltGr` + `ö` |
 | ، | `,` | `,` |
+| , | `AltGr` + `,` | `AltGr` + `,` |
 
-Brackets `( ) [ ] { }` are swapped, so in right-to-left text they look the same as the label on the key.
+Brackets `( ) [ ] { } < >` are swapped, so in right-to-left text they look the same as the label on the key.
 
-On the QWERTZ variant the German letters `ü ö ä ß` and the dead keys `^ ´` are replaced, so it types
-no German characters:
+On the QWERTZ variant the German letters `ü ö ä ß` and the dead keys `^ ´` are replaced
+by symbols:
 
 | Key | Normal | Shift |   | Key | Normal | Shift |
 |:---:|:------:|:-----:|---|:---:|:------:|:-----:|
@@ -72,12 +78,12 @@ no German characters:
 | `+` | [ | { |   | `.` | . | < |
 | `ö` | ؛ | : |   | `-` | - | _ |
 
-The Latin comma is on `AltGr` + `,`. All other punctuation is inherited from the base layout.
+All other punctuation is inherited from the base layout.
 
 ## Hawrami Alphabet (ئەلفابێتی هۆرامی)
 
-Kurdish letters with their Latin equivalents. The Latin letters are for reference only;
-the keyboard types the Kurdish letters.
+Kurdish letters with their Latin equivalents. The [layout table](#layout) shows which Latin letters
+the keyboard types with `AltGr`.
 
 | Letter | Latin |   | Letter | Latin |
 |:------:|:-----:|---|:------:|:-----:|
@@ -138,9 +144,9 @@ The installer keeps your other keyboard layouts and options, and you can run it 
 
 ### Wayland (GNOME, KDE Plasma, …)
 
-- **GNOME:** the installer adds **KU (United Keyboard)** to your input sources next to your current
+- **GNOME:** the installer adds **Unified Kurdish Keyboard** to your input sources next to your current
   layouts. Switch with **Super + Space**. If it does not type Kurdish right away, log out and back in once.
-- **KDE Plasma:** log out and back in, then System Settings → Keyboard → Layouts → Add → **KU (United Keyboard)**
+- **KDE Plasma:** log out and back in, then System Settings → Keyboard → Layouts → Add → **Unified Kurdish Keyboard**
 
 The QWERTZ variant is picked automatically when your first layout is German, Austrian, Swiss, Czech,
 Slovak, Hungarian, Slovenian or Croatian.
@@ -158,7 +164,7 @@ The installer also:
 6. On XFCE, adds the keyboard layout indicator to the panel (if `xfce4-xkb-plugin` is installed),
    so the **Ku** icon shows while the Kurdish layout is active
 
-GNOME and KDE on X11 may reset the layout at login. There, add **KU (United Keyboard)** in the keyboard settings instead.
+GNOME and KDE on X11 may reset the layout at login. There, add **Unified Kurdish Keyboard** in the keyboard settings instead.
 
 #### Options
 
@@ -221,10 +227,11 @@ Linux handles keyboard layouts with **XKB**. A layout is a *symbols* file that m
 (`<AD01>` is the key labelled `Q` on QWERTY) to characters:
 
 ```xkb
-key <AC01> { [ U0627, U0622 ] };   // a : ا  آ
+key <AC01> { [ U0627, U0622, a, A ] }; // a: ا / آ / a / A
 ```
 
-Each key has a list of levels: the first entry is typed normally, the second with `Shift`.
+Each key has a list of levels: the first entry is typed normally, the second with `Shift`, the third
+with `AltGr` and the fourth with `Shift` + `AltGr`.
 Characters are written as Unicode code points (`U0627` = `ا`).
 
 - **Wayland:** the compositor uses `libxkbcommon`, which also searches `~/.config/xkb/`.
